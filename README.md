@@ -1,22 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Team Daily Report
+
+A web application for team members to submit daily reports through an interactive chatbot with voice input support. Admins can manage users and view/download reports.
+
+## Features
+
+- User authentication with role-based access (user/admin)
+- Interactive chatbot for daily task reporting
+- Voice-to-text transcription using Web Speech API
+- Editable report forms
+- Admin panel for user management and report oversight
+- PDF download for combined team reports
+- Report freezing by admin
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies:
+
+```bash
+npm install
+```
+
+Set up the database:
+
+```bash
+npx prisma migrate dev
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
+
+Create a `.env` file with:
+
+```
+DATABASE_URL="file:./dev.db"
+NEXTAUTH_SECRET="your-secret"
+NEXTAUTH_URL="http://localhost:3000"
+```
+
+## Usage
+
+1. Register or login as admin to create users.
+2. Users can start chat to submit daily reports.
+3. Admins can view all reports, freeze them, and download PDFs.
+
+## Tech Stack
+
+- Next.js
+- Prisma with SQLite
+- NextAuth.js
+- Tailwind CSS
+- React Speech Recognition
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
